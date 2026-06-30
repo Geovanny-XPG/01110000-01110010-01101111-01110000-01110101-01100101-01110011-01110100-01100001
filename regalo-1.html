@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>regalo 1 ♥</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffe4f0 0%, #ffd6e7 30%, #ffb3d1 60%, #ff8fbf 100%);
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 2.5rem 2.2rem;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(255, 100, 160, 0.25), 0 4px 16px rgba(0,0,0,0.08);
+      animation: aparecer 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.75) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .titulo {
+      font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+      font-weight: 700;
+      color: #c0185c;
+      margin-bottom: 0.3rem;
+    }
+
+    .subtexto {
+      font-size: 0.9rem;
+      color: #e06090;
+      margin-bottom: 1.8rem;
+    }
+
+    .portada {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 1.6rem;
+      border-radius: 50%;
+      position: relative;
+      background:
+        repeating-radial-gradient(circle at center,
+          #2b2b2b 0px, #2b2b2b 2px,
+          #1a1a1a 2px, #1a1a1a 4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255,255,255,0.05);
+      animation: girar-suave 6s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .portada.girando {
+      animation-play-state: running;
+    }
+
+    @keyframes girar-suave {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .portada::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6bab, #e91e8c);
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.5);
+    }
+
+    .portada::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .portada svg {
+      display: none;
+    }
+
+    .info-cancion {
+      margin-bottom: 1.6rem;
+    }
+
+    .nombre-cancion {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #c0185c;
+      margin-bottom: 0.2rem;
+    }
+
+    .artista {
+      font-size: 0.85rem;
+      color: #e06090;
+    }
+
+    .barra-progreso-cont {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .tiempo {
+      font-size: 0.75rem;
+      color: #e06090;
+      min-width: 32px;
+    }
+
+    .barra-progreso {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 10px;
+      background: #ffd6e7;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .barra-progreso::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #e91e8c;
+      box-shadow: 0 2px 6px rgba(233, 30, 140, 0.5);
+      cursor: pointer;
+    }
+
+    .barra-progreso::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border: none;
+      border-radius: 50%;
+      background: #e91e8c;
+      box-shadow: 0 2px 6px rgba(233, 30, 140, 0.5);
+      cursor: pointer;
+    }
+
+    .controles {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .btn-control {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #c0185c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-control:hover {
+      transform: scale(1.15);
+    }
+
+    .btn-control svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+
+    .btn-play {
+      background: linear-gradient(135deg, #ff6bab, #e91e8c);
+      color: #fff;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      box-shadow: 0 8px 22px rgba(233, 30, 140, 0.45);
+    }
+
+    .btn-play svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .volumen-cont {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .volumen-cont svg {
+      width: 18px;
+      height: 18px;
+      fill: #e06090;
+      flex-shrink: 0;
+    }
+
+    .barra-volumen {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 10px;
+      background: #ffd6e7;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .barra-volumen::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #e91e8c;
+      cursor: pointer;
+    }
+
+    .barra-volumen::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: none;
+      border-radius: 50%;
+      background: #e91e8c;
+      cursor: pointer;
+    }
+
+    .volver {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      color: #e06090;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .volver:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 2rem 1.4rem; border-radius: 20px; }
+      .portada { width: 160px; height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1 class="titulo">Regalo 1 ♥</h1>
+    <p class="subtexto">Una canción que me recuerda a ti</p>
+
+    <div class="portada" id="portada"></div>
+
+    <div class="info-cancion">
+      <div class="nombre-cancion" id="nombreCancion">Mikrokosmos</div>
+      <div class="artista">BTS ♥</div>
+    </div>
+
+    <audio id="audio" src="music/Mikrokosmos.flac" preload="metadata"></audio>
+
+    <div class="barra-progreso-cont">
+      <span class="tiempo" id="tiempoActual">0:00</span>
+      <input type="range" class="barra-progreso" id="barraProgreso" value="0" min="0" max="100" step="1">
+      <span class="tiempo" id="tiempoTotal">0:00</span>
+    </div>
+
+    <div class="controles">
+      <button class="btn-control" id="btnAtras" title="Reiniciar">
+        <svg viewBox="0 0 24 24"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+      </button>
+
+      <button class="btn-control btn-play" id="btnPlay" title="Reproducir">
+        <svg id="iconoPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+
+      <button class="btn-control" id="btnAdelante" title="Ir al final">
+        <svg viewBox="0 0 24 24"><path d="M13 6v12l8.5-6L13 6zM4 6v12l8.5-6L4 6z"/></svg>
+      </button>
+    </div>
+
+    <div class="volumen-cont">
+      <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12z"/></svg>
+      <input type="range" class="barra-volumen" id="barraVolumen" value="80" min="0" max="100" step="1">
+    </div>
+
+    <a href="index.html" class="volver">← volver</a>
+  </div>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const btnPlay = document.getElementById('btnPlay');
+    const iconoPlay = document.getElementById('iconoPlay');
+    const portada = document.getElementById('portada');
+    const barraProgreso = document.getElementById('barraProgreso');
+    const barraVolumen = document.getElementById('barraVolumen');
+    const tiempoActual = document.getElementById('tiempoActual');
+    const tiempoTotal = document.getElementById('tiempoTotal');
+    const btnAtras = document.getElementById('btnAtras');
+    const btnAdelante = document.getElementById('btnAdelante');
+
+    const ICONO_PLAY = '<path d="M8 5v14l11-7z"/>';
+    const ICONO_PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+
+    audio.volume = 0.8;
+
+    function formatearTiempo(segundos) {
+      if (isNaN(segundos)) return '0:00';
+      const min = Math.floor(segundos / 60);
+      const seg = Math.floor(segundos % 60).toString().padStart(2, '0');
+      return `${min}:${seg}`;
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      tiempoTotal.textContent = formatearTiempo(audio.duration);
+      barraProgreso.max = audio.duration;
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      tiempoActual.textContent = formatearTiempo(audio.currentTime);
+      barraProgreso.value = audio.currentTime;
+    });
+
+    audio.addEventListener('ended', () => {
+      iconoPlay.innerHTML = ICONO_PLAY;
+      portada.classList.remove('girando');
+    });
+
+    btnPlay.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        iconoPlay.innerHTML = ICONO_PAUSE;
+        portada.classList.add('girando');
+      } else {
+        audio.pause();
+        iconoPlay.innerHTML = ICONO_PLAY;
+        portada.classList.remove('girando');
+      }
+    });
+
+    barraProgreso.addEventListener('input', () => {
+      audio.currentTime = barraProgreso.value;
+    });
+
+    barraVolumen.addEventListener('input', () => {
+      audio.volume = barraVolumen.value / 100;
+    });
+
+    btnAtras.addEventListener('click', () => {
+      audio.currentTime = 0;
+    });
+
+    btnAdelante.addEventListener('click', () => {
+      if (audio.duration) audio.currentTime = audio.duration;
+    });
+  </script>
+
+</body>
+</html>

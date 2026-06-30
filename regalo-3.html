@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>regalo 3 ♥</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffe4f0 0%, #ffd6e7 30%, #ffb3d1 60%, #ff8fbf 100%);
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 2.5rem 2.2rem;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(255, 100, 160, 0.25), 0 4px 16px rgba(0,0,0,0.08);
+      animation: aparecer 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.75) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .titulo {
+      font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+      font-weight: 700;
+      color: #c0185c;
+      margin-bottom: 0.3rem;
+    }
+
+    .subtexto {
+      font-size: 0.9rem;
+      color: #e06090;
+      margin-bottom: 1.8rem;
+    }
+
+    /* ---------- ESTADO BLOQUEADO ---------- */
+
+    .sobre {
+      position: relative;
+      width: 220px;
+      height: 160px;
+      margin: 0 auto 1.8rem;
+      cursor: pointer;
+    }
+
+    .sobre-cuerpo {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ff9fc7, #e91e8c);
+      border-radius: 12px;
+      box-shadow: 0 14px 30px rgba(233, 30, 140, 0.35);
+    }
+
+    .sobre-solapa {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 110px solid transparent;
+      border-right: 110px solid transparent;
+      border-top: 80px solid #ff6bab;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
+    }
+
+    .candado {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .sobre:hover .candado {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .candado svg {
+      width: 28px;
+      height: 28px;
+      fill: #c0185c;
+    }
+
+    .candado.abriendo {
+      animation: sacudir 0.4s ease;
+    }
+
+    @keyframes sacudir {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+      25% { transform: translate(-50%, -50%) rotate(-8deg); }
+      75% { transform: translate(-50%, -50%) rotate(8deg); }
+    }
+
+    .instruccion {
+      font-size: 0.85rem;
+      color: #e06090;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ---------- ESTADO PROMESA ---------- */
+
+    .promesa {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .promesa p {
+      font-size: 1rem;
+      color: #c0185c;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .input-clave {
+      width: 100%;
+      max-width: 220px;
+      padding: 0.7rem 1rem;
+      border: 2px solid #ffd0e3;
+      border-radius: 50px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      color: #c0185c;
+      background: #fff;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-clave:focus {
+      border-color: #e91e8c;
+    }
+
+    .input-clave.error {
+      animation: sacudir-input 0.4s ease;
+      border-color: #ff4d4d;
+    }
+
+    @keyframes sacudir-input {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .mensaje-error {
+      font-size: 0.8rem;
+      color: #ff4d4d;
+      min-height: 1.1rem;
+    }
+
+    .btn-prometo {
+      background: linear-gradient(135deg, #ff6bab, #e91e8c);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 0.8rem 1.8rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(233, 30, 140, 0.4);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-prometo:hover {
+      transform: scale(1.05);
+    }
+
+    /* ---------- ESTADO CARTA ---------- */
+
+    .carta {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      animation: aparecer 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .carta .corazon {
+      font-size: 2.2rem;
+      animation: latir 1.4s ease-in-out infinite;
+    }
+
+    @keyframes latir {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .carta h2 {
+      font-size: 1.2rem;
+      color: #c0185c;
+    }
+
+    .carta .texto {
+      font-size: 0.95rem;
+      color: #e06090;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .volver {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: #e06090;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .volver:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 2rem 1.4rem; border-radius: 20px; }
+      .sobre { width: 190px; height: 140px; }
+      .sobre-solapa { border-left-width: 95px; border-right-width: 95px; border-top-width: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <div id="pasoCandado">
+      <h1 class="titulo">Regalo 3 ♥</h1>
+      <p class="subtexto">Esta cartita tiene candado jeje</p>
+
+      <div class="sobre" id="sobre">
+        <div class="sobre-cuerpo"></div>
+        <div class="sobre-solapa"></div>
+        <div class="candado" id="candado">
+          <svg viewBox="0 0 24 24"><path d="M12 17a2 2 0 0 0 2-2 2 2 0 0 0-2-2 2 2 0 0 0-2 2 2 2 0 0 0 2 2zm6-9h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM8.9 6a3.1 3.1 0 0 1 6.2 0v2H8.9V6z"/></svg>
+        </div>
+      </div>
+
+      <p class="instruccion">toca el candado para abrirla</p>
+    </div>
+
+    <div class="promesa" id="pasoPromesa">
+      <p>Esta cartita tiene contraseña jeje<br>¿la sabes?</p>
+      <input type="password" class="input-clave" id="inputClave" placeholder="escribe la contraseña" autocomplete="off">
+      <p class="mensaje-error" id="mensajeError"></p>
+      <button class="btn-prometo" id="btnPrometo">Abrir ♥</button>
+    </div>
+
+    <div class="carta" id="pasoCarta">
+      <div class="corazon">💌</div>
+      <h2>Para ti ♥</h2>
+      <p class="texto">
+        Gracias por decir que sí jeje.<br><br>
+        No sabes lo cuanto me muero por ti, en verdad que eres mi mundo entero. 
+        Tengo tantas ganas de ser tu novio y poder crecer contigo.
+        YA DEJATE EMBARAZAAAAR JDASDJAJADSJAKSDJJDSAKJ
+      </p>
+    </div>
+
+    <a href="index.html" class="volver">← volver</a>
+  </div>
+
+  <script>
+    const sobre = document.getElementById('sobre');
+    const candado = document.getElementById('candado');
+    const pasoCandado = document.getElementById('pasoCandado');
+    const pasoPromesa = document.getElementById('pasoPromesa');
+    const pasoCarta = document.getElementById('pasoCarta');
+    const btnPrometo = document.getElementById('btnPrometo');
+    const inputClave = document.getElementById('inputClave');
+    const mensajeError = document.getElementById('mensajeError');
+
+    const CONTRASENA = 'teamochiliwilly';
+
+    sobre.addEventListener('click', () => {
+      candado.classList.add('abriendo');
+      setTimeout(() => {
+        pasoCandado.style.display = 'none';
+        pasoPromesa.style.display = 'flex';
+        inputClave.focus();
+      }, 380);
+    });
+
+    function intentarAbrir() {
+      const valor = inputClave.value.trim().toLowerCase();
+      if (valor === CONTRASENA.toLowerCase()) {
+        pasoPromesa.style.display = 'none';
+        pasoCarta.style.display = 'flex';
+      } else {
+        mensajeError.textContent = 'esa no es jeje, intenta de nuevo';
+        inputClave.classList.add('error');
+        inputClave.value = '';
+        setTimeout(() => inputClave.classList.remove('error'), 400);
+      }
+    }
+
+    btnPrometo.addEventListener('click', intentarAbrir);
+    inputClave.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') intentarAbrir();
+    });
+  </script>
+
+</body>
+</html>

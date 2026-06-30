@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chiliwilly ♥</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffe4f0 0%, #ffd6e7 30%, #ffb3d1 60%, #ff8fbf 100%);
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(255, 100, 160, 0.25), 0 4px 16px rgba(0,0,0,0.08);
+      animation: aparecer 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.75) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .corazones {
+      font-size: 2.5rem;
+      margin-bottom: 1.2rem;
+      animation: latir 1.5s ease-in-out infinite;
+    }
+
+    @keyframes latir {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+
+    .pregunta {
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      font-weight: 700;
+      color: #c0185c;
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+
+    .subtexto {
+      font-size: 0.95rem;
+      color: #e06090;
+      margin-bottom: 2.2rem;
+    }
+
+    .botones {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-si {
+      background: linear-gradient(135deg, #ff6bab, #e91e8c);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 0.85rem 2rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(233, 30, 140, 0.4);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  font-size 0.3s ease,
+                  padding 0.3s ease,
+                  box-shadow 0.2s ease;
+    }
+
+    .btn-si:hover {
+      box-shadow: 0 10px 30px rgba(233, 30, 140, 0.55);
+      transform: scale(1.06);
+    }
+
+    .btn-si:active { transform: scale(0.97); }
+
+    .btn-no {
+      background: #fff;
+      color: #888;
+      border: 2px solid #ddd;
+      border-radius: 50px;
+      padding: 0.75rem 1.8rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: static;
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  top  0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-no:hover { background: #f5f5f5; }
+
+    .mensaje-si {
+      display: none; 
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      animation: aparecer 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mensaje-si h2 {
+      font-size: clamp(1.3rem, 4.5vw, 1.85rem);
+      color: #c0185c;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .mensaje-si p {
+      color: #e06090;
+      font-size: 1rem;
+    }
+
+    .confeti {
+      font-size: 3rem;
+      animation: girar 2s linear infinite;
+    }
+
+    .regalos {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .regalos a {
+      text-decoration: none;
+    }
+
+    .regalos button {
+      background: #fff;
+      border: 2px solid #ffd0e3;
+      border-radius: 16px;
+      padding: 0.6rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .regalos button:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(233, 30, 140, 0.3);
+    }
+
+    .regalos img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      display: block;
+    }
+
+    @keyframes girar {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 2.2rem 1.5rem; border-radius: 20px; }
+      .botones { flex-direction: column; }
+    }
+
+    .easter-egg {
+      display: none;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: #ffd0e3;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s ease;
+    }
+
+    .easter-egg:hover {
+      color: #e91e8c;
+    }
+
+    .easter-egg.revelado {
+      color: #c0185c;
+      font-weight: 700;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+
+    <div id="contenido-pregunta">
+      <img src="chiliwilly.gif" alt="">
+      <h1 class="pregunta">¿Puedo ser tu novio? ♥</h1>
+      <p class="subtexto">Piénsalo bien...</p>
+
+      <div class="botones">
+        <button class="btn-si" id="btnSi" onclick="responderSi()">
+          Sí ♥
+        </button>
+
+        <button class="btn-no" id="btnNo">
+          No vtlv jeje
+        </button>
+      </div>
+    </div>
+
+    <div class="mensaje-si" id="mensajeSi">
+      <div class="confeti">🌸</div>
+      <h2>¡Sabía que dirías que sí! jeje</h2>
+      <p>Aquí tienes 3 regalos para ti</p>
+      <div class="regalos">
+        <a href="regalo-1.html">
+          <button>
+            <img src="regalo.png" alt="">
+          </button>
+        </a>
+         <a href="regalo-2.html">
+          <button>
+            <img src="regalo.png" alt="">
+          </button>
+        </a>
+        <a href="regalo-3.html">
+          <button>
+            <img src="regalo.png" alt="">
+          </button>
+        </a>
+      </div>
+
+      <p class="easter-egg" id="easterEgg">✨ shh</p>
+    </div>
+
+  </div>
+
+  <script>
+    const btnNo = document.getElementById('btnNo');
+    const btnSi = document.getElementById('btnSi');
+    let intentos = 0;       
+    let siEsAbsoluto = false; 
+
+    let ANCHO_BTN = 0;
+    let ALTO_BTN  = 0;
+
+    window.addEventListener('load', function() {
+      const r = btnNo.getBoundingClientRect();
+      ANCHO_BTN = Math.ceil(r.width)  || 120;
+      ALTO_BTN  = Math.ceil(r.height) || 48;
+    });
+
+    function escapar(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      if (e && e.stopPropagation) e.stopPropagation();
+
+      intentos++;
+
+      const escala = Math.min(1 + intentos * 0.12, 3);
+      btnSi.style.transform = `scale(${escala})`;
+      btnSi.style.fontSize  = `${Math.min(1.15 + intentos * 0.1, 2.2)}rem`;
+
+      if (!siEsAbsoluto) {
+        const rect = btnNo.getBoundingClientRect();
+        ANCHO_BTN = Math.ceil(rect.width)  || 120;
+        ALTO_BTN  = Math.ceil(rect.height) || 48;
+
+        document.body.appendChild(btnNo);
+        btnNo.style.position = 'fixed';
+        btnNo.style.margin   = '0';
+        btnNo.style.zIndex   = '9999';
+        btnNo.style.left = rect.left + 'px';
+        btnNo.style.top  = rect.top  + 'px';
+        siEsAbsoluto = true;
+      }
+
+      const margen = 16;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const rangoX = vw - ANCHO_BTN - margen * 2;
+      const rangoY = vh - ALTO_BTN  - margen * 2;
+
+      const nuevoX = rangoX > 0 ? margen + Math.random() * rangoX : (vw - ANCHO_BTN) / 2;
+      const nuevoY = rangoY > 0 ? margen + Math.random() * rangoY : (vh - ALTO_BTN)  / 2;
+
+      btnNo.style.left = nuevoX + 'px';
+      btnNo.style.top  = nuevoY + 'px';
+    }
+
+
+    btnNo.addEventListener('mouseover', escapar);
+
+    btnNo.addEventListener('touchstart', escapar, { passive: false });
+
+    btnNo.addEventListener('click', function(e) {
+      e.preventDefault();
+      escapar(e);
+    });
+
+    function responderSi() {
+      document.getElementById('contenido-pregunta').style.display = 'none';
+      const msg = document.getElementById('mensajeSi');
+      msg.style.display = 'flex';
+
+      if (siEsAbsoluto) {
+        btnNo.style.display = 'none';
+      }
+
+      activarEasterEgg();
+    }
+
+    const CONTRASENA_SECRETA = '01110100 01100101 01100001 01101101 01101111 -.-. .... .. .-.. .. .-- .. .-.. .-.. -.-- a3b7e887f10fb1459d6e4d4bc3f53006d8c2e237d90796fe86fb5b2b0d5304df';
+
+    function activarEasterEgg() {
+      const egg = document.getElementById('easterEgg');
+      if (Math.random() < 0.3) {
+        egg.style.display = 'inline-block';
+        egg.addEventListener('click', function revelar() {
+          egg.textContent = `la contraseña es: ${CONTRASENA_SECRETA}`;
+          egg.classList.add('revelado');
+          egg.removeEventListener('click', revelar);
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>

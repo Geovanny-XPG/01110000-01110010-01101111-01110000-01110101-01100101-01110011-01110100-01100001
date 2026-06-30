@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>regalo 2 ♥</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffe4f0 0%, #ffd6e7 30%, #ffb3d1 60%, #ff8fbf 100%);
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 2.5rem 2.2rem;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(255, 100, 160, 0.25), 0 4px 16px rgba(0,0,0,0.08);
+      animation: aparecer 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.75) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .titulo {
+      font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+      font-weight: 700;
+      color: #c0185c;
+      margin-bottom: 0.3rem;
+    }
+
+    .subtexto {
+      font-size: 0.9rem;
+      color: #e06090;
+      margin-bottom: 1.8rem;
+    }
+
+    .pila {
+      position: relative;
+      width: 260px;
+      height: 320px;
+      margin: 0 auto 1.6rem;
+    }
+
+    .polaroid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 260px;
+      background: #fff;
+      padding: 14px 14px 50px;
+      border-radius: 4px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.45s ease;
+      user-select: none;
+    }
+
+    .polaroid .foto {
+      width: 100%;
+      height: 230px;
+      border-radius: 2px;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #ffd0e3, #ff9fc7);
+    }
+
+    .polaroid .caption {
+      margin-top: 12px;
+      font-family: 'Segoe UI', cursive, sans-serif;
+      font-size: 0.95rem;
+      color: #c0185c;
+      font-weight: 600;
+    }
+
+    .polaroid.saliendo {
+      transform: translateX(120%) rotate(18deg) !important;
+      opacity: 0;
+    }
+
+    .indicadores {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 1.4rem;
+    }
+
+    .punto {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffd0e3;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .punto.activo {
+      background: #e91e8c;
+      transform: scale(1.3);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #e06090;
+      margin-bottom: 1.2rem;
+    }
+
+    .volver {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      color: #e06090;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .volver:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 2rem 1.4rem; border-radius: 20px; }
+      .pila { width: 220px; height: 280px; }
+      .polaroid { width: 220px; }
+      .polaroid .foto { height: 195px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1 class="titulo">Regalo 2 ♥</h1>
+    <p class="subtexto">Algunas fotos nuestras</p>
+
+    <div class="pila" id="pila"></div>
+
+    <div class="indicadores" id="indicadores"></div>
+    <p class="hint">toca la foto para ver la siguiente</p>
+
+    <a href="index.html" class="volver">← volver</a>
+  </div>
+
+  <script>
+    const fotos = [
+      { src: 'img/y2k.jpeg', caption: 'nosotros jeje ♥' },
+      { src: 'img/ojitos.jpeg', caption: '☆' },
+      { src: 'img/minovia.png', caption: '⋆｡𖦹s⋆｡୨Mi novia୧˚｡⋆‧₊' },
+    ];
+
+    const pila = document.getElementById('pila');
+    const indicadoresCont = document.getElementById('indicadores');
+    let actual = 0;
+
+    function crearPolaroid(foto, index, posicion) {
+      const div = document.createElement('div');
+      div.className = 'polaroid';
+      div.style.zIndex = fotos.length - posicion;
+
+      const offset = posicion * 6;
+      const rot = posicion === 0 ? -3 : (posicion % 2 === 0 ? 4 : -5) + posicion;
+      div.style.transform = `translate(${offset}px, ${offset}px) rotate(${posicion === 0 ? -3 : rot}deg)`;
+      div.style.opacity = posicion < 3 ? 1 : 0;
+
+      div.innerHTML = `
+        <img class="foto" src="${foto.src}" alt="">
+        <div class="caption">${foto.caption}</div>
+      `;
+
+      if (posicion === 0) {
+        div.addEventListener('click', siguienteFoto);
+      }
+
+      return div;
+    }
+
+    function renderPila() {
+      pila.innerHTML = '';
+      for (let i = 0; i < fotos.length; i++) {
+        const idx = (actual + i) % fotos.length;
+        const elem = crearPolaroid(fotos[idx], idx, i);
+        pila.appendChild(elem);
+      }
+      renderIndicadores();
+    }
+
+    function renderIndicadores() {
+      indicadoresCont.innerHTML = '';
+      fotos.forEach((_, i) => {
+        const punto = document.createElement('div');
+        punto.className = 'punto' + (i === actual ? ' activo' : '');
+        indicadoresCont.appendChild(punto);
+      });
+    }
+
+    function siguienteFoto() {
+      const top = pila.querySelector('.polaroid');
+      top.classList.add('saliendo');
+      setTimeout(() => {
+        actual = (actual + 1) % fotos.length;
+        renderPila();
+      }, 420);
+    }
+
+    renderPila();
+  </script>
+
+</body>
+</html>
